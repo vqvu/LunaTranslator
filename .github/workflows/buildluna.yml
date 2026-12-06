@@ -23,7 +23,7 @@ jobs:
             target: win10
             pythonversion: '3.13.13'  
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - if: 0 && matrix.target == 'winxp'
         run: |
             $vs_installer = "C:\Program Files (x86)\Microsoft Visual Studio\Installer\vs_installer.exe"
@@ -48,12 +48,12 @@ jobs:
       #   with:
       #     sdk-version: 26100
       - if: 1==1  || matrix.target != 'winxp'
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: ${{ matrix.pythonversion }}
           architecture: ${{ matrix.arch }}
       - if: matrix.pythonversion != '3.13.13'
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: 3.13.13
           architecture: x64
@@ -63,7 +63,7 @@ jobs:
         run:  C:\hostedtoolcache\windows\Python\3.13.13\x64\python src/scripts/build_lunatranslator.py pyrt ${{ matrix.arch }} ${{ matrix.pythonversion }} ${{ matrix.target }}
       - run:  C:\hostedtoolcache\windows\Python\3.13.13\x64\python src/scripts/build_lunatranslator.py merge ${{ matrix.arch }} ${{ matrix.target }}
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: LunaTranslator_${{ matrix.arch }}${{ matrix.target != 'win10' && format('_{0}', matrix.target) || '' }}
           path: src/build/LunaTranslator_${{ matrix.arch }}${{ matrix.target != 'win10' && format('_{0}', matrix.target) || '' }}
